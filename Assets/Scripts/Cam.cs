@@ -8,14 +8,21 @@ public class CameraMode : MonoBehaviour
     public float smoothSpeed = 10f;
 
     bool isFirstPerson = true;
+    CharController charController;
 
-    void Update()
+    void Awake()
     {
-        if (Input.GetKeyDown(KeyCode.R))
+        charController = GetComponent<CharController>();
+        cam.SetParent(transform);
+    }
+
+    void LateUpdate()
+    {
+        if (Input.GetKeyDown(KeyCode.V))
             isFirstPerson = !isFirstPerson;
 
         Vector3 target = transform.TransformPoint(isFirstPerson ? firstPersonOffset : thirdPersonOffset);
         cam.position = Vector3.Lerp(cam.position, target, Time.deltaTime * smoothSpeed);
-        cam.rotation = Quaternion.Lerp(cam.rotation, transform.rotation, Time.deltaTime * smoothSpeed);
+        cam.rotation = transform.rotation * Quaternion.Euler(charController.pitch, 0f, 0f);
     }
 }
